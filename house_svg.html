@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 4.1 - SVG House</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #333;
+    }
+    svg {
+      max-width: 800px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #87CEEB;
+    }
+    .info {
+      max-width: 800px;
+      width: 100%;
+      margin-top: 20px;
+      background: white;
+      padding: 16px 24px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .info h2 { margin-top: 0; color: #444; }
+    code { background: #eee; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <h1>Exercise 4.1 – SVG House &amp; Garden</h1>
+
+  <svg viewBox="0 0 680 520" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- ============================================================
+         BACKGROUND
+         rect: x=0, y=0, width=680, height=520 fills the whole canvas
+    ============================================================ -->
+    <!-- Sky (rect) -->
+    <rect x="0" y="0" width="680" height="520" fill="#87CEEB"/>
+
+    <!-- Ground (rect) -->
+    <rect x="0" y="360" width="680" height="160" fill="#4a7c2f"/>
+
+    <!-- ============================================================
+         SUN — circle element
+         cx=600, cy=70 is the centre; r=45 is the radius
+    ============================================================ -->
+    <circle cx="600" cy="70" r="45" fill="#FFD700" stroke="#FFA500" stroke-width="2"/>
+
+    <!-- Sun rays (line elements)
+         Each line: x1,y1 = start point  x2,y2 = end point -->
+    <line x1="600" y1="15"  x2="600" y2="5"   stroke="#FFA500" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="600" y1="125" x2="600" y2="135"  stroke="#FFA500" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="545" y1="70"  x2="535" y2="70"   stroke="#FFA500" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="655" y1="70"  x2="665" y2="70"   stroke="#FFA500" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="561" y1="31"  x2="554" y2="24"   stroke="#FFA500" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="639" y1="109" x2="646" y2="116"  stroke="#FFA500" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="639" y1="31"  x2="646" y2="24"   stroke="#FFA500" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="561" y1="109" x2="554" y2="116"  stroke="#FFA500" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- ============================================================
+         CLOUD — overlapping ellipse elements
+         cx,cy = centre;  rx = horizontal radius;  ry = vertical radius
+    ============================================================ -->
+    <ellipse cx="120" cy="80" rx="50" ry="28" fill="white" opacity="0.9"/>
+    <ellipse cx="160" cy="68" rx="42" ry="32" fill="white" opacity="0.9"/>
+    <ellipse cx="195" cy="78" rx="38" ry="24" fill="white" opacity="0.9"/>
+
+    <!-- ============================================================
+         TREE
+    ============================================================ -->
+    <!-- Trunk (rect) -->
+    <rect x="98" y="260" width="24" height="100" fill="#8B5E3C" rx="4"/>
+    <!-- Canopy (circle) -->
+    <circle cx="110" cy="235" r="55" fill="#2d7a2d"/>
+    <!-- Highlight (ellipse) -->
+    <ellipse cx="95" cy="210" rx="22" ry="16" fill="#3a9e3a" opacity="0.6"/>
+
+    <!-- ============================================================
+         FENCE — rect elements for posts and rails
+    ============================================================ -->
+    <rect x="170" y="340" width="8" height="40" fill="#c9a96e" rx="2"/>
+    <rect x="210" y="340" width="8" height="40" fill="#c9a96e" rx="2"/>
+    <rect x="250" y="340" width="8" height="40" fill="#c9a96e" rx="2"/>
+    <rect x="168" y="348" width="95" height="7"  fill="#dbb87e" rx="2"/>
+    <rect x="168" y="366" width="95" height="7"  fill="#dbb87e" rx="2"/>
+
+    <!-- ============================================================
+         HOUSE BODY (rect)
+         x=265, y=220 is the top-left corner
+         width=260, height=145
+    ============================================================ -->
+    <rect x="265" y="220" width="260" height="145" fill="#c0724a" rx="4"/>
+
+    <!-- ============================================================
+         ROOF (polygon)
+         points are x,y pairs: left=245,225  peak=395,110  right=545,225
+    ============================================================ -->
+    <polygon points="245,225 395,110 545,225" fill="#8B3A2A"/>
+
+    <!-- ============================================================
+         CHIMNEY (rect elements)
+    ============================================================ -->
+    <rect x="450" y="130" width="35" height="70" fill="#9e4a38" rx="3"/>
+    <rect x="445" y="126" width="45" height="8"  fill="#7a3020" rx="2"/>
+
+    <!-- ============================================================
+         SMOKE (path — quadratic Bézier curves)
+         M = move to   Q cx,cy x,y = quadratic curve
+    ============================================================ -->
+    <path d="M460,122 Q450,105 462,90 Q472,75 460,60"
+          fill="none" stroke="#cccccc" stroke-width="4"
+          stroke-linecap="round" opacity="0.7"/>
+    <path d="M472,118 Q482,100 470,86 Q460,72 472,56"
+          fill="none" stroke="#cccccc" stroke-width="3"
+          stroke-linecap="round" opacity="0.5"/>
+
+    <!-- ============================================================
+         WINDOWS — grouped with <g> for shared styling
+         Each window uses transform="translate(x, y)" for positioning.
+         The group sets fill and stroke so both windows look identical.
+    ============================================================ -->
+    <g id="windows" fill="#b8dff0" stroke="#5a5a7a" stroke-width="2.5">
+
+      <!-- Left window: positioned at (295, 250) via translate -->
+      <g transform="translate(295, 250)">
+        <rect width="65" height="55" rx="4"/>
+        <!-- Window pane dividers (lines, relative to this window's origin) -->
+        <line x1="32" y1="0"  x2="32" y2="55" stroke="#5a5a7a" stroke-width="1.5"/>
+        <line x1="0"  y1="27" x2="65" y2="27" stroke="#5a5a7a" stroke-width="1.5"/>
+      </g>
+
+      <!-- Right window: positioned at (430, 250) via translate -->
+      <g transform="translate(430, 250)">
+        <rect width="65" height="55" rx="4"/>
+        <line x1="32" y1="0"  x2="32" y2="55" stroke="#5a5a7a" stroke-width="1.5"/>
+        <line x1="0"  y1="27" x2="65" y2="27" stroke="#5a5a7a" stroke-width="1.5"/>
+      </g>
+
+    </g>
+    <!-- End of windows group -->
+
+    <!-- ============================================================
+         DOOR (rect + circle for knob + path for arch)
+    ============================================================ -->
+    <rect x="362" y="295" width="65" height="70" fill="#7a3e1e" rx="4"/>
+    <circle cx="418" cy="333" r="5" fill="#FFD700"/>
+    <path d="M362,295 Q394,268 427,295"
+          fill="#8b4a24" stroke="#7a3e1e" stroke-width="1"/>
+
+    <!-- ============================================================
+         PATHWAY (path — cubic Bézier / Z closes shape)
+    ============================================================ -->
+    <path d="M340,360 Q310,400 250,500 L420,500 Q430,400 450,360 Z"
+          fill="#c8a96a" opacity="0.85"/>
+    <!-- Centre dashed line (path) -->
+    <path d="M390,360 Q380,400 360,500"
+          fill="none" stroke="#b0904a"
+          stroke-width="2" stroke-dasharray="8 6" opacity="0.7"/>
+
+    <!-- ============================================================
+         FLOWER BED (ellipse + circles)
+    ============================================================ -->
+    <ellipse cx="560" cy="365" rx="60" ry="18" fill="#5a9e30" opacity="0.8"/>
+    <circle cx="530" cy="358" r="8"   fill="#FF6B6B"/>
+    <circle cx="553" cy="352" r="7"   fill="#FFD700"/>
+    <circle cx="575" cy="356" r="8"   fill="#FF69B4"/>
+    <circle cx="595" cy="360" r="6"   fill="#FF6B6B"/>
+    <!-- Flower centres -->
+    <circle cx="530" cy="358" r="3"   fill="#FFD700"/>
+    <circle cx="553" cy="352" r="2.5" fill="#FF8C00"/>
+    <circle cx="575" cy="356" r="3"   fill="#FFD700"/>
+    <circle cx="595" cy="360" r="2.5" fill="#FFD700"/>
+
+    <!-- ============================================================
+         MAILBOX (rect + polygon + line)
+    ============================================================ -->
+    <rect x="210" y="330" width="32" height="22" fill="#4466aa" rx="3"/>
+    <polygon points="210,330 226,318 242,330" fill="#3355aa"/>
+    <rect x="218" y="352" width="6"  height="20" fill="#888"/>
+    <line x1="242" y1="330" x2="242" y2="320" stroke="#888" stroke-width="2"/>
+    <rect x="242" y="316" width="12" height="8" fill="#DD3333" rx="1"/>
+
+    <!-- ============================================================
+         ANNOTATION LABELS (text elements)
+         Demonstrate each shape type used above
+    ============================================================ -->
+    <rect x="15"  y="356" width="90"  height="22" fill="white" opacity="0.8" rx="4"/>
+    <text x="60"  y="371" text-anchor="middle" font-size="11" fill="#222" font-family="sans-serif">rect: ground</text>
+
+    <rect x="375" y="108" width="100" height="22" fill="white" opacity="0.8" rx="4"/>
+    <text x="425" y="123" text-anchor="middle" font-size="11" fill="#222" font-family="sans-serif">polygon: roof</text>
+
+    <rect x="543" y="116" width="95"  height="22" fill="white" opacity="0.8" rx="4"/>
+    <text x="590" y="131" text-anchor="middle" font-size="11" fill="#222" font-family="sans-serif">circle: sun</text>
+
+    <rect x="15"  y="68"  width="95"  height="22" fill="white" opacity="0.8" rx="4"/>
+    <text x="62"  y="83"  text-anchor="middle" font-size="11" fill="#222" font-family="sans-serif">ellipse: cloud</text>
+
+    <rect x="15"  y="218" width="80"  height="22" fill="white" opacity="0.8" rx="4"/>
+    <text x="55"  y="233" text-anchor="middle" font-size="11" fill="#222" font-family="sans-serif">line: sun rays</text>
+
+    <rect x="473" y="68"  width="90"  height="22" fill="white" opacity="0.8" rx="4"/>
+    <text x="518" y="83"  text-anchor="middle" font-size="11" fill="#222" font-family="sans-serif">path: smoke</text>
+
+    <rect x="290" y="312" width="140" height="22" fill="white" opacity="0.8" rx="4"/>
+    <text x="360" y="327" text-anchor="middle" font-size="11" fill="#222" font-family="sans-serif">&lt;g&gt; + translate: windows</text>
+
+    <rect x="15"  y="456" width="75"  height="22" fill="white" opacity="0.8" rx="4"/>
+    <text x="52"  y="471" text-anchor="middle" font-size="11" fill="#222" font-family="sans-serif">text element</text>
+
+    <!-- Title text element -->
+    <text x="395" y="480"
+          text-anchor="middle"
+          font-size="20"
+          font-weight="bold"
+          fill="#5a3010"
+          font-family="sans-serif"
+          opacity="0.9">My House</text>
+
+  </svg>
+
+  <!-- ============================================================
+       SHAPE REFERENCE TABLE
+  ============================================================ -->
+  <div class="info">
+    <h2>SVG Shapes Used — Exercise 4.1 Reference</h2>
+    <table style="width:100%; border-collapse:collapse; font-size:13px;">
+      <thead>
+        <tr style="background:#eee;">
+          <th style="padding:8px; text-align:left; border:1px solid #ddd;">Shape</th>
+          <th style="padding:8px; text-align:left; border:1px solid #ddd;">Used for</th>
+          <th style="padding:8px; text-align:left; border:1px solid #ddd;">Key attributes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:6px;border:1px solid #ddd;"><code>&lt;rect&gt;</code></td>     <td style="padding:6px;border:1px solid #ddd;">Sky, ground, house, chimney, door, windows, fence</td>  <td style="padding:6px;border:1px solid #ddd;"><code>x, y, width, height, rx</code></td></tr>
+        <tr><td style="padding:6px;border:1px solid #ddd;"><code>&lt;polygon&gt;</code></td>  <td style="padding:6px;border:1px solid #ddd;">Roof, mailbox roof</td>                                  <td style="padding:6px;border:1px solid #ddd;"><code>points</code> (x,y pairs)</td></tr>
+        <tr><td style="padding:6px;border:1px solid #ddd;"><code>&lt;circle&gt;</code></td>   <td style="padding:6px;border:1px solid #ddd;">Sun, tree canopy, door knob, flowers</td>                <td style="padding:6px;border:1px solid #ddd;"><code>cx, cy, r</code></td></tr>
+        <tr><td style="padding:6px;border:1px solid #ddd;"><code>&lt;ellipse&gt;</code></td>  <td style="padding:6px;border:1px solid #ddd;">Clouds, flower bed, tree highlight</td>                  <td style="padding:6px;border:1px solid #ddd;"><code>cx, cy, rx, ry</code></td></tr>
+        <tr><td style="padding:6px;border:1px solid #ddd;"><code>&lt;line&gt;</code></td>     <td style="padding:6px;border:1px solid #ddd;">Sun rays, window panes, fence rails</td>                 <td style="padding:6px;border:1px solid #ddd;"><code>x1, y1, x2, y2</code></td></tr>
+        <tr><td style="padding:6px;border:1px solid #ddd;"><code>&lt;path&gt;</code></td>     <td style="padding:6px;border:1px solid #ddd;">Smoke (Bézier curves), door arch, pathway</td>           <td style="padding:6px;border:1px solid #ddd;"><code>d</code> (M, Q, L, Z commands)</td></tr>
+        <tr><td style="padding:6px;border:1px solid #ddd;"><code>&lt;text&gt;</code></td>     <td style="padding:6px;border:1px solid #ddd;">"My House" label, shape annotations</td>                <td style="padding:6px;border:1px solid #ddd;"><code>x, y, text-anchor, font-size</code></td></tr>
+        <tr><td style="padding:6px;border:1px solid #ddd;"><code>&lt;g&gt;</code></td>        <td style="padding:6px;border:1px solid #ddd;">Windows grouped for shared styling</td>                  <td style="padding:6px;border:1px solid #ddd;"><code>transform="translate(x,y)"</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
